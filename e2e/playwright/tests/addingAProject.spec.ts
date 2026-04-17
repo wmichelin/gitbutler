@@ -61,7 +61,7 @@ test("should handle gracefully adding bare repo", async ({ page, context }, test
 	const onboardingPage = getByTestId(page, "onboarding-page");
 	await onboardingPage.waitFor();
 
-	clickByTestId(page, "analytics-continue");
+	await clickByTestId(page, "analytics-continue");
 
 	// Add a local project
 	const fileChooserPromise = page.waitForEvent("filechooser");
@@ -86,7 +86,7 @@ test("should handle gracefully adding a non-git directory", async ({ page, conte
 	const onboardingPage = getByTestId(page, "onboarding-page");
 	await onboardingPage.waitFor();
 
-	clickByTestId(page, "analytics-continue");
+	await clickByTestId(page, "analytics-continue");
 
 	// Add a local project
 	const fileChooserPromise = page.waitForEvent("filechooser");
@@ -116,7 +116,7 @@ test("should handle adding a project with extra commit and uncommitted changes o
 	const onboardingPage = getByTestId(page, "onboarding-page");
 	await onboardingPage.waitFor();
 
-	clickByTestId(page, "analytics-continue");
+	await clickByTestId(page, "analytics-continue");
 
 	// Click the add local project button
 	const fileChooserPromise = page.waitForEvent("filechooser");
@@ -125,7 +125,7 @@ test("should handle adding a project with extra commit and uncommitted changes o
 	const fileChooser = await fileChooserPromise;
 	await fileChooser.setFiles(projectPath);
 
-	clickByTestId(page, "set-base-branch");
+	await clickByTestId(page, "set-base-branch");
 
 	// Should load the workspace directly after setting base branch
 	await waitForTestId(page, "workspace-view");

@@ -8,6 +8,7 @@ import {
 	sleep,
 	textEditorFillByTestId,
 	waitForTestId,
+	waitForTestIdToNotExist,
 } from "../src/util.ts";
 import { expect, test } from "@playwright/test";
 
@@ -34,7 +35,7 @@ test("should start the application and be able to commit", async ({ page, contex
 	const onboardingPage = getByTestId(page, "onboarding-page");
 	await onboardingPage.waitFor();
 
-	clickByTestId(page, "analytics-continue");
+	await clickByTestId(page, "analytics-continue");
 
 	// Add a local project
 	const fileChooserPromise = page.waitForEvent("filechooser");
@@ -46,7 +47,7 @@ test("should start the application and be able to commit", async ({ page, contex
 	// Should see the set target page
 	await waitForTestId(page, "project-setup-page");
 
-	clickByTestId(page, "set-base-branch");
+	await clickByTestId(page, "set-base-branch");
 
 	// Should load the workspace directly after setting base branch
 	await waitForTestId(page, "workspace-view");
@@ -105,7 +106,7 @@ test("no author setup - should start the application and be able to commit", asy
 	const onboardingPage = getByTestId(page, "onboarding-page");
 	await onboardingPage.waitFor();
 
-	clickByTestId(page, "analytics-continue");
+	await clickByTestId(page, "analytics-continue");
 
 	// Add a local project
 	const fileChooserPromise = page.waitForEvent("filechooser");
@@ -117,7 +118,7 @@ test("no author setup - should start the application and be able to commit", asy
 	// Should see the set target page
 	await waitForTestId(page, "project-setup-page");
 
-	clickByTestId(page, "set-base-branch");
+	await clickByTestId(page, "set-base-branch");
 
 	// Should load the workspace directly after setting base branch
 	await waitForTestId(page, "workspace-view");
@@ -130,6 +131,9 @@ test("no author setup - should start the application and be able to commit", asy
 	await fillByTestId(page, "global-modal-author-missing-name-input", "Test User");
 	await fillByTestId(page, "global-modal-author-missing-email-input", "test@example.com");
 	await clickByTestId(page, "global-modal-author-missing-action-button", true);
+
+	// Wait for the modal to be dismissed before interacting with elements behind it
+	await waitForTestIdToNotExist(page, "global-modal-author-missing");
 
 	// Let's write some files
 	const filePath = gitbutler.pathInWorkdir("local-clone/test-file.txt");

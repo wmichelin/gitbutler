@@ -44,7 +44,10 @@ export async function discardFile(fileName: string, page: Page): Promise<void> {
 	await expect(fileItem).toBeVisible();
 
 	await fileItem.click({ button: "right" });
-	await clickByTestId(page, "file-list-item-context-menu__discard-changes");
+	// Wait for context menu to be visible and stable before clicking
+	const contextMenuItem = getByTestId(page, "file-list-item-context-menu__discard-changes");
+	await expect(contextMenuItem).toBeVisible();
+	await contextMenuItem.click();
 
 	await waitForTestId(page, "discard-file-changes-confirmation-modal");
 	await clickByTestId(page, "discard-file-changes-confirmation-modal-discard");

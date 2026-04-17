@@ -71,8 +71,12 @@ test("should be able to amend a file to a commit", async ({ page, context }, tes
 	// Drag the new file onto the top commit, to amend it
 	await dragAndDropByLocator(page, fileLocator, topCommitLocator);
 
+	// Wait for the push button to become enabled after the amend
+	const pushButtonAfterAmend = getByTestId(page, "stack-push-button");
+	await expect(pushButtonAfterAmend).toBeEnabled();
+
 	// Push the changes to the remote branch
-	await clickByTestId(page, "stack-push-button");
+	await pushButtonAfterAmend.click();
 
 	// The stack should have two commits
 	const commitsAfterAmend = getByTestId(page, "commit-row");

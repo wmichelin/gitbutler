@@ -7,7 +7,7 @@ export async function openBranchContextMenu(page: Page, branchName: string) {
 		hasText: branchName,
 	});
 	await expect(branchHeader).toBeVisible();
-	branchHeader.click({ button: "right" });
+	await branchHeader.click({ button: "right" });
 
 	// The context menu should be visible
 	await waitForTestId(page, "branch-header-context-menu");
@@ -50,10 +50,13 @@ export async function createNewBranch(page: Page, branchName: string) {
 }
 
 export async function assertBranch(branchName: string, pathToRepo: string): Promise<void> {
-	expect
-		.poll(() => execSync(`git branch --show-current`, { cwd: pathToRepo }), {
-			message: `Expected branch name to be "${branchName}"`,
-			intervals: [100, 200, 500, 1000],
-		})
+	await expect
+		.poll(
+			() => execSync(`git branch --show-current`, { cwd: pathToRepo, encoding: "utf-8" }).trim(),
+			{
+				message: `Expected branch name to be "${branchName}"`,
+				intervals: [100, 200, 500, 1000],
+			},
+		)
 		.toBe(branchName);
 }

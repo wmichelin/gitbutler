@@ -10,7 +10,7 @@ import path from "node:path";
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-const AMOUNT_OF_WORKERS = process.env.CI ? 4 : 4;
+const AMOUNT_OF_WORKERS = 4;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -65,14 +65,14 @@ function projects() {
 
 	projects.push(
 		{
-			name: "Chrome",
+			name: "chromium",
 			use: {
 				...devices["Desktop Chrome"],
 				headless: process.env.PLAYWRIGHT_UI === "1" ? false : true,
 			},
 		},
 		{
-			name: "WebKit",
+			name: "webkit",
 			use: {
 				...devices["Desktop Safari"],
 				headless: process.env.PLAYWRIGHT_UI === "1" ? false : true,

@@ -207,10 +207,9 @@ test("should discard an untracked added file via context menu", async ({
 	await expect(unifiedDiffView).toBeVisible();
 
 	// Open the hunk context menu for the added file and discard it.
-	await unifiedDiffView
-		.locator('[data-testid="hunk-count-column"]')
-		.first()
-		.click({ button: "right" });
+	const hunkColumn = unifiedDiffView.locator('[data-testid="hunk-count-column"]').first();
+	await expect(hunkColumn).toBeVisible();
+	await hunkColumn.click({ button: "right" });
 	await waitForTestId(page, "hunk-context-menu");
 	await clickByTestId(page, "hunk-context-menu-discard-change");
 

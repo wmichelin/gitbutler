@@ -30,7 +30,7 @@ test("can switch back to workspace", async ({ page, context }, testInfo) => {
 	// Switch to master branch
 	await gitbutler.runScript("project-with-remote-branches__checkout-master.sh", ["local-clone"]);
 
-	assertBranch("master", workdir + "/local-clone");
+	await assertBranch("master", workdir + "/local-clone");
 
 	// Button to switch back to workspace should be visible
 	const switchButton = await waitForTestId(page, "chrome-header-switch-back-to-workspace-button");
