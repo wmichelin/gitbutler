@@ -10,7 +10,7 @@ import path from "node:path";
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
-const AMOUNT_OF_WORKERS = process.env.CI ? 2 : 4;
+const AMOUNT_OF_WORKERS = process.env.CI ? 4 : 4;
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -50,21 +50,35 @@ export default defineConfig({
 function projects() {
 	const projects = [];
 	if (process.env.CI) {
-		projects.push({
-			name: "chromium",
-			use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } },
-		});
+		projects.push(
+			{
+				name: "chromium",
+				use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } },
+			},
+			{
+				name: "webkit",
+				use: { ...devices["Desktop Safari"], viewport: { width: 1920, height: 1080 } },
+			},
+		);
 		return projects;
 	}
 
-	projects.push({
-		name: "Chrome",
-		use: {
-			...devices["Desktop Chrome"],
-			headless: process.env.PLAYWRIGHT_UI === "1" ? false : true,
-			channel: "chrome",
+	projects.push(
+		{
+			name: "Chrome",
+			use: {
+				...devices["Desktop Chrome"],
+				headless: process.env.PLAYWRIGHT_UI === "1" ? false : true,
+			},
 		},
-	});
+		{
+			name: "WebKit",
+			use: {
+				...devices["Desktop Safari"],
+				headless: process.env.PLAYWRIGHT_UI === "1" ? false : true,
+			},
+		},
+	);
 
 	return projects;
 }
